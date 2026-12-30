@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sunset Rivals">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-src 'self' about:; worker-src 'self'; img-src 'self' blob: data:; media-src blob: data:; font-src data:; connect-src 'self'">
+<title>Sunset Rivals</title>
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="icon" href="./icon.png">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:500 16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#fff;background:#090b22}
+body{margin:0;overflow:hidden}
+main,iframe{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0}
+iframe{background:#070b20;z-index:1;opacity:0;transition:opacity .2s}
+main{isolation:isolate;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 61%,#fd7d37 0%,#ec3055 14%,#551954 39%,#241438 57%,#090b22 85%)}
+main:before,main:after{position:absolute;content:"";z-index:-1}
+main:before{bottom:38%;width:min(84vw,66vh);aspect-ratio:1;border-radius:50%;background:linear-gradient(#ffda65,#ff3354);mask-image:linear-gradient(to top,transparent 1%,#000 1% 3%,transparent 3% 4.5%,#000 4.5% 7%,transparent 7% 8.5%,#000 8.5% 12%,transparent 12% 13%,#000 13% 18%,transparent 18% 19%,#000 19% 26%,transparent 26% 27%,#000 27%);box-shadow:0 0 5em #ff4e5499}
+main:after{left:0;right:0;bottom:0;height:38%;background:linear-gradient(#180e30cc 0%,#121027 11%,#090b22 85%),repeating-linear-gradient(176deg,#ffcb62,#d1286966 3px,#311033 5px)}
+section{display:flex;flex-direction:column;align-items:center;text-align:center;width:min(94vw,42rem);position:absolute;top:60%;transform:translateY(-100%);padding-bottom:2.1vh}
+h1{margin:0;display:flex;align-items:flex-start;flex-direction:column;font:italic 1000 min(17.2vw,15.5vh)/.84 system-ui,sans-serif;letter-spacing:-.072em;transform:skew(-5deg) scaleX(.87);filter:drop-shadow(.05em .06em #171029) drop-shadow(0 .11em .09em #44133577);text-transform:uppercase}
+h1 span{font-size:1.13em;color:#ffcb31;background:linear-gradient(#fff28a,#ff6e19 63%,#ff2e51 92%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;padding-right:.22em}
+footer{width:min(90vw,36rem);text-align:center;position:absolute;top:68%;display:grid;justify-items:center;gap:1.1rem}
+strong{font-size:clamp(1rem,2.45vh,1.45rem);font-weight:750;letter-spacing:.01em}
+p{margin:0;color:#c8cee6;max-width:30rem;font-size:1rem}
+progress{appearance:none;width:min(74vw,20rem);border:0;height:.45rem;overflow:hidden;border-radius:5px;background:#ffffff32;accent-color:#52ffec}
+progress::-webkit-progress-bar{background:#ffffff21}
+progress::-webkit-progress-value{background:linear-gradient(90deg,#45caff,#61ffdd);box-shadow:0 0 .8rem #49ffdb}
+button{cursor:pointer;border-radius:.55rem;border:0;background:#ffdb38;color:#0e152b;font:bold 1rem system-ui,sans-serif;padding:.75rem 1.1rem;touch-action:manipulation}
+#patch{z-index:2;position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);border:1px solid #94fdff59;box-shadow:0 6px 28px #0006;border-radius:1rem;padding:.6rem .9rem;background:#0d1938fa;max-width:97vw}
+#patch:not([hidden]){display:flex;align-items:center;gap:1em;white-space:nowrap}
+#patch button:last-child{background:transparent;color:#e8f0fc;padding:.75rem .32rem}
+@media(max-height:500px){footer{top:64%;gap:.44rem}p{font-size:.87rem}}
+@media(max-width:470px){#patch{font-size:14px;flex-wrap:wrap;width:94vw;justify-content:center}}
+</style>
+</head>
+<body>
+<main>
+<section><h1>Sunset<span>Rivals</span></h1></section>
+<footer role="status" aria-live="polite">
+<strong id="status">Opening the game…</strong>
+<progress id="load" max="100" value="0" hidden></progress>
+<p id="note">Keep the full play link to come back.</p>
+<button hidden id="retry">Try again</button>
+<noscript>Open this page in a browser with JavaScript turned on.</noscript>
+</footer>
+</main>
+<aside id="patch" hidden aria-live="polite"><b>New version ready</b><button id="refresh">Update game</button><button id="later">Later</button></aside>
+<script>(()=>{var v=Uint8Array,E=Uint16Array,It=Int32Array,lt=new v([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),ut=new v([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),Ft=new v([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),ht=function(t,r){for(var e=new E(31),i=0;i<31;++i)e[i]=r+=1<<t[i-1];for(var n=new It(e[30]),i=1;i<30;++i)for(var l=e[i];l<e[i+1];++l)n[l]=l-e[i]<<5|i;return{b:e,r:n}},ct=ht(lt,2),vt=ct.b,kt=ct.r;vt[28]=258,kt[258]=28;var pt=ht(ut,0),Bt=pt.b,Qt=pt.r,V=new E(32768);for(o=0;o<32768;++o)S=(o&43690)>>1|(o&21845)<<1,S=(S&52428)>>2|(S&13107)<<2,S=(S&61680)>>4|(S&3855)<<4,V[o]=((S&65280)>>8|(S&255)<<8)>>1;var S,o,B=(function(t,r,e){for(var i=t.length,n=0,l=new E(r);n<i;++n)t[n]&&++l[t[n]-1];var u=new E(r);for(n=1;n<r;++n)u[n]=u[n-1]+l[n-1]<<1;var s;if(e){s=new E(1<<r);var h=15-r;for(n=0;n<i;++n)if(t[n])for(var c=n<<4|t[n],p=r-t[n],a=u[t[n]-1]++<<p,f=a|(1<<p)-1;a<=f;++a)s[V[a]>>h]=c}else for(s=new E(i),n=0;n<i;++n)t[n]&&(s[n]=V[u[t[n]-1]++]>>15-t[n]);return s}),b=new v(288);for(o=0;o<144;++o)b[o]=8;var o;for(o=144;o<256;++o)b[o]=9;var o;for(o=256;o<280;++o)b[o]=7;var o;for(o=280;o<288;++o)b[o]=8;var o,gt=new v(32);for(o=0;o<32;++o)gt[o]=5;var o;var bt=B(b,9,1);var Ot=B(gt,5,1),K=function(t){for(var r=t[0],e=1;e<t.length;++e)t[e]>r&&(r=t[e]);return r},w=function(t,r,e){var i=r/8|0;return(t[i]|t[i+1]<<8)>>(r&7)&e},Q=function(t,r){var e=r/8|0;return(t[e]|t[e+1]<<8|t[e+2]<<16)>>(r&7)},Zt=function(t){return(t+7)/8|0},Lt=function(t,r,e){return(r==null||r<0)&&(r=0),(e==null||e>t.length)&&(e=t.length),new v(t.subarray(r,e))};var qt=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","extra field too long","date not in range 1980-2099","filename too long","stream finishing","invalid zip data"],m=function(t,r,e){var i=new Error(r||qt[t]);if(i.code=t,Error.captureStackTrace&&Error.captureStackTrace(i,m),!e)throw i;return i},Gt=function(t,r,e,i){var n=t.length,l=i?i.length:0;if(!n||r.f&&!r.l)return e||new v(0);var u=!e,s=u||r.i!=2,h=r.i;u&&(e=new v(n*3));var c=function(ot){var st=e.length;if(ot>st){var ft=new v(Math.max(st*2,ot));ft.set(e),e=ft}},p=r.f||0,a=r.p||0,f=r.b||0,y=r.l,A=r.d,M=r.m,x=r.n,I=n*8;do{if(!y){p=w(t,a,1);var T=w(t,a+1,3);if(a+=3,T)if(T==1)y=bt,A=Ot,M=9,x=5;else if(T==2){var j=w(t,a,31)+257,X=w(t,a+10,15)+4,_=j+w(t,a+5,31)+1;a+=14;for(var F=new v(_),H=new v(19),g=0;g<X;++g)H[Ft[g]]=w(t,a+g*3,7);a+=X*3;for(var tt=K(H),Mt=(1<<tt)-1,Tt=B(H,tt,1),g=0;g<_;){var rt=Tt[w(t,a,Mt)];a+=rt&15;var d=rt>>4;if(d<16)F[g++]=d;else{var U=0,Z=0;for(d==16?(Z=3+w(t,a,3),a+=2,U=F[g-1]):d==17?(Z=3+w(t,a,7),a+=3):d==18&&(Z=11+w(t,a,127),a+=7);Z--;)F[g++]=U}}var et=F.subarray(0,j),C=F.subarray(j);M=K(et),x=K(C),y=B(et,M,1),A=B(C,x,1)}else m(1);else{var d=Zt(a)+4,P=t[d-4]|t[d-3]<<8,$=d+P;if($>n){h&&m(0);break}s&&c(f+P),e.set(t.subarray(d,$),f),r.b=f+=P,r.p=a=$*8,r.f=p;continue}if(a>I){h&&m(0);break}}s&&c(f+131072);for(var Ut=(1<<M)-1,Dt=(1<<x)-1,N=a;;N=a){var U=y[Q(t,a)&Ut],D=U>>4;if(a+=U&15,a>I){h&&m(0);break}if(U||m(2),D<256)e[f++]=D;else if(D==256){N=a,y=null;break}else{var nt=D-254;if(D>264){var g=D-257,k=lt[g];nt=w(t,a,(1<<k)-1)+vt[g],a+=k}var W=A[Q(t,a)&Dt],J=W>>4;W||m(3),a+=W&15;var C=Bt[J];if(J>3){var k=ut[J];C+=Q(t,a)&(1<<k)-1,a+=k}if(a>I){h&&m(0);break}s&&c(f+131072);var it=f+nt;if(f<C){var at=l-C,Et=Math.min(C,it);for(at+f<0&&m(3);f<Et;++f)e[f]=i[at+f]}for(;f<it;++f)e[f]=e[f-C]}}r.l=y,r.p=N,r.b=f,r.f=p,y&&(p=1,r.m=M,r.d=A,r.n=x)}while(!p);return f!=e.length&&u?Lt(e,0,f):e.subarray(0,f)};var Rt=new v(0);var Pt=function(t){(t[0]!=31||t[1]!=139||t[2]!=8)&&m(6,"invalid gzip data");var r=t[3],e=10;r&4&&(e+=(t[10]|t[11]<<8)+2);for(var i=(r>>3&1)+(r>>4&1);i>0;i-=!t[e++]);return e+(r&2)},$t=function(t){var r=t.length;return(t[r-4]|t[r-3]<<8|t[r-2]<<16|t[r-1]<<24)>>>0};function yt(t,r){var e=Pt(t);return e+8>t.length&&m(6,"invalid gzip data"),Gt(t.subarray(e,-8),{i:2},r&&r.out||new v($t(t)),r&&r.dictionary)}var jt=typeof TextDecoder<"u"&&new TextDecoder,Ht=0;try{jt.decode(Rt,{stream:!0}),Ht=1}catch{}var z=t=>document.getElementById(t),R=z("status"),q=z("note"),O=z("load"),Y=new URL("./",location.href),G=new URL("play.json",Y),wt=t=>typeof t=="string"&&/^[a-f0-9]{24}$/.test(t),dt=t=>t?.format===1&&wt(t.id)&&["art","game"].every(r=>wt(t[r]?.id)&&t[r].bytes>0),zt=(t,r)=>new URL(r+"-"+t[r].id+".bin",Y),At=(t="Open your full play link")=>{R.textContent=t,O.hidden=!0,q.textContent="Scan the family QR code or use the complete link, including the part after #."},L=(t,r)=>{R.textContent=t,O.hidden=!1,O.value=r},St=()=>{z("patch").hidden=!0};z("later").onclick=St;z("refresh").onclick=z("retry").onclick=()=>location.reload();window.addEventListener("hashchange",()=>location.reload());async function Ct(){let t=new AbortController,r=setTimeout(()=>t.abort(),9e3);try{let e=await fetch(G.href+"?now="+Date.now(),{cache:"no-store",credentials:"omit",signal:t.signal});if(!e.ok)throw Error("Offline");let i=await e.json();if(!dt(i))throw Error("Incomplete release");return i}finally{clearTimeout(r)}}async function Nt(t){if(window.DecompressionStream){let r=new Blob([t]).stream().pipeThrough(new DecompressionStream("gzip"));return new Response(r).text()}return new TextDecoder().decode(yt(new Uint8Array(t)))}async function mt(t,r,e,i,n){let l=zt(e,i),u=e[i].bytes,s=await t?.match(l),h;if(s)h=new Uint8Array(await s.arrayBuffer()),n(h.length);else{let a=new AbortController,f,y=()=>{clearTimeout(f),f=setTimeout(()=>a.abort(),3e4)};try{y();let A=await fetch(l,{credentials:"omit",signal:a.signal});if(!A.ok)throw Error("File not available");if(A.body?.getReader){let M=A.body.getReader();h=new Uint8Array(u);let x=0;for(;;){let{done:I,value:T}=await M.read();if(I)break;h.set(T,x),x+=T.length,n(x),y()}if(x!==u)throw Error("Interrupted")}else h=new Uint8Array(await A.arrayBuffer()),n(h.length)}finally{clearTimeout(f)}}if(h.byteLength!==u)throw Error("Interrupted");let c={name:"AES-GCM",iv:h.subarray(0,12),additionalData:new TextEncoder().encode("sunset-rivals/v1/"+i)},p=await crypto.subtle.decrypt(c,r,h.subarray(12));if(!s)try{await t?.put(l,new Response(h))}catch{}return Nt(p)}async function xt(t,r,e){let i=e.art.bytes+e.game.bytes,n=await mt(t,r,e,"game",u=>L("Opening the game\u2026",4+u*80/i)),l=await mt(t,r,e,"art",u=>L("Loading Miami Bay \xB7 "+Math.min(100,Math.round((u+e.game.bytes)*100/i))+"%",4+(u+e.game.bytes)*80/i));return L("Getting the city ready\u2026",92),n.replace("/*SEALED_ASSETS*/",()=>l)}async function Wt(t,r){if(!t)return;let e=["game","art"].map(n=>zt(r,n).href);if((await Promise.all(e.map(n=>t.match(n)))).every(Boolean)){await t.put(G,new Response(JSON.stringify(r)));for(let n of await t.keys())n.url!==G.href&&!e.includes(n.url)&&await t.delete(n)}}function Jt(t,r){let e=!1,i=!1,n=()=>{let s=t.contentDocument,h=s?.querySelector('#game[data-view="home"]')&&!s?.querySelector("#overlay > *");z("patch").hidden=!(e&&h&&!i)};z("later").onclick=()=>{i=!0,St()};let l=new MutationObserver(n);for(let s of["game","overlay"]){let h=t.contentDocument.getElementById(s);h&&l.observe(h,{attributes:!0,attributeFilter:["data-view"],childList:!0})}let u=async()=>{if(!(document.hidden||i||e))try{e=(await Ct()).id!==r.id,n()}catch{}};document.addEventListener("visibilitychange",u),window.addEventListener("pageshow",s=>{s.persisted&&u()}),setInterval(u,18e4)}async function Kt(){let t=location.hash.slice(1);if(!/^[a-zA-Z0-9_-]{43}$/.test(t)){At();return}if(!window.crypto?.subtle){R.textContent="Use Safari or Chrome",q.textContent="Open the full HTTPS link in an up-to-date browser.";return}let r=Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")+"="),c=>c.charCodeAt(0)),e=await crypto.subtle.importKey("raw",r,"AES-GCM",!1,["decrypt"]);L("Checking for updates\u2026",3),q.textContent="Turn your tablet sideways for a wider view.","serviceWorker"in navigator&&navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"}).catch(()=>{});let i,n,l,u;try{i=await caches.open("sunset-packs-v1-"+Y.pathname);let c=await i.match(G);c&&(n=await c.json())}catch{}try{l=await Ct(),u=await xt(i,e,l)}catch(c){if(!dt(n)||n.id===l?.id)throw c;l=n,u=await xt(i,e,l)}let s=document.createElement("iframe");s.title="Sunset Rivals",s.allow="fullscreen; gamepad; autoplay",s.setAttribute("allowfullscreen","");let h=new Promise((c,p)=>{let a=performance.now(),f=setInterval(()=>{s.contentDocument?.querySelector("#game[data-view]")?(clearInterval(f),c()):performance.now()-a>45e3&&(clearInterval(f),p(Error("Could not open game")))},80)});s.srcdoc=u,document.body.append(s),await h,O.value=100,s.style.opacity="1",s.focus(),document.querySelector("main").remove(),Wt(i,l).catch(()=>{}),Jt(s,l)}Kt().catch(t=>{if(document.querySelector("iframe")?.remove(),t.name==="OperationError"){At("That play link didn\u2019t open");return}R.textContent="Let\u2019s try again",O.hidden=!0,z("retry").hidden=!1,q.textContent="Check your connection and reopen the link in Safari or Chrome."});})();
+</script>
+<!--
+MIT License
+
+Copyright (c) 2023 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>
