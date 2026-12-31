@@ -1,7 +1,7 @@
 // This worker only handles the launcher and icon under this game path.
 // The launcher stores each release after the tablet opens it successfully.
 const base=self.registration.scope
-const store='sunset-shell-v1-'+new URL(base).pathname
+const store='sunset-shell-v2-'+new URL(base).pathname
 const icon=new URL('icon.png',base).href
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
@@ -14,7 +14,7 @@ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
 self.addEventListener('fetch',event=>{
  const u=new URL(event.request.url)
  if(event.request.method!=='GET'||u.origin!==self.location.origin)return
- const page=event.request.mode==='navigate'&&[base,base+'index.html'].includes(u.origin+u.pathname)
+ const page=event.request.mode==='navigate'&&u.search!=='?account=1'&&[base,base+'index.html'].includes(u.origin+u.pathname)
  if(!page&&u.href!==icon)return
  const target=page?base:icon
  event.respondWith((async()=>{
